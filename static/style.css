@@ -9,7 +9,7 @@ html, body {
   max-width: 100%;
   overflow-x: hidden;
   position: relative;
-  touch-action: pan-y; /* بيسمح بالتحرك فوق وتحت بس وبيمنع الهز يمين وشمال */
+  touch-action: pan-y;
 }
 
 body {
@@ -79,7 +79,7 @@ input {
     border-radius: 12px;
     outline: none;
     transition: .25s;
-    font-size: 16px; /* بيمنع التليفون يعمل زووم تلقائي لما تضغط للكتابة */
+    font-size: 16px;
 }
 input:focus { border-color: #00e5ff; box-shadow: 0 0 0 3px rgba(0,229,255,0.12), 0 0 20px rgba(0,229,255,0.18); background:#121212; }
 
@@ -120,7 +120,6 @@ button:active { transform: scale(.97); }
 .penalty h1 { color: #ff3b3b; text-shadow: 0 0 12px #ff0033; }
 @keyframes shake { 0%,100%{transform: translateX(0)} 20%{transform: translateX(-6px)} 40%{transform: translateX(6px)} 60%{transform: translateX(-4px)} 80%{transform: translateX(4px)} }
 
-/* === اضافات السنة والمواد === */
 #year-select-area {
     border: 1px dashed #1e2a2e;
     padding: 16px;
@@ -195,12 +194,10 @@ button:active { transform: scale(.97); }
     padding: 0;
 }
 
-/* سكرول بار شيك */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb { background: #1e1e1e; border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: #00e5ff44; }
 
-/* === إعدادات الموبايل === */
 @media (max-width: 600px) {
   .system-box {
     animation: none !important;
@@ -217,3 +214,11 @@ button:active { transform: scale(.97); }
     font-size: 11px;
     padding: 8px 10px;
   }
+  #timer {
+    font-size: 48px;
+  }
+  input {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+}
