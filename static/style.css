@@ -1,9 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=JetBrains+Mono:wght@700&display=swap');
 
-/* === منع أي عنصر من الخروج بره مقاس شاشة الموبايل === */
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
   max-width: 100%;
@@ -23,8 +20,8 @@ body {
     font-family: 'Cairo', sans-serif;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
+    align-items: center; /* كان flex-start وده كان بيخليه يتهز */
+    min-height: 100dvh; /* كان 100vh ودي بتتغير مع شريط المتصفح */
     margin: 0;
     padding: 20px 12px;
 }
@@ -39,9 +36,11 @@ body {
     background: linear-gradient(180deg, #121212 0%, #080808 100%);
     border-radius: 22px;
     text-align: center;
-    animation: rise .7s ease-out;
+    /* شيلنا animation: rise من هنا خالص - هو ده اللي كان بيهز */
+    animation: none !important;
+    transform: none !important;
 }
-@keyframes rise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+/* شيلنا @keyframes rise خالص */
 
 h1 { 
   background: linear-gradient(180deg,#fff,#00e5ff);
@@ -66,9 +65,7 @@ h3, h4 { font-weight: 800; letter-spacing: 1px; }
   width: 10%; box-shadow: 0 0 10px #00e5ff; transition: 0.6s cubic-bezier(.2,.8,.2,1);
 }
 
-input, button {
-    font-family: 'Cairo', sans-serif;
-}
+input, button { font-family: 'Cairo', sans-serif; }
 
 input {
     background: #101010;
@@ -116,8 +113,9 @@ button:active { transform: scale(.97); }
 .hidden { display: none !important; }
 
 .fail-btn { background: #151010!important; color: #ff4d4d!important; border:1px solid #ff004033!important; box-shadow:none!important; }
-.penalty { border: 1px solid #ff0033aa!important; box-shadow: 0 0 30px rgba(255,0,64,.25)!important; animation: shake 0.45s; background: linear-gradient(180deg,#1a0006,#0f0003)!important; border-radius: 16px!important; }
+.penalty { border: 1px solid #ff0033aa!important; box-shadow: 0 0 30px rgba(255,0,64,.25)!important; background: linear-gradient(180deg,#1a0006,#0f0003)!important; border-radius: 16px!important; }
 .penalty h1 { color: #ff3b3b; text-shadow: 0 0 12px #ff0033; }
+/* شيلنا animation: shake من الـ penalty - خليته لون بس من غير هزة */
 @keyframes shake { 0%,100%{transform: translateX(0)} 20%{transform: translateX(-6px)} 40%{transform: translateX(6px)} 60%{transform: translateX(-4px)} 80%{transform: translateX(4px)} }
 
 #year-select-area {
@@ -174,11 +172,7 @@ button:active { transform: scale(.97); }
     border-color: #00e5ff66;
     background: #121a1c;
 }
-.subject-check input {
-    width: 18px; 
-    height: 18px;
-    accent-color: #00e5ff;
-}
+.subject-check input { width: 18px; height: 18px; accent-color: #00e5ff; }
 #subjects-container button {
     width: 100%;
     margin-top: 12px;
@@ -187,12 +181,7 @@ button:active { transform: scale(.97); }
     color:#00210f;
 }
 
-.container {
-    width: 100%;
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 0;
-}
+.container { width: 100%; max-width: 560px; margin: 0 auto; padding: 0; }
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb { background: #1e1e1e; border-radius: 10px; }
@@ -201,51 +190,15 @@ button:active { transform: scale(.97); }
 @media (max-width: 600px) {
   .system-box {
     animation: none !important;
+    transform: none !important;
     padding: 20px 14px;
   }
-  button:hover {
-    transform: none !important;
-  }
+  button:hover { transform: none !important; }
   body {
-    align-items: flex-start;
+    align-items: center;
     padding: 12px 10px;
   }
-  .header {
-    font-size: 11px;
-    padding: 8px 10px;
-  }
-  #timer {
-    font-size: 48px;
-  }
-  input {
-    width: 100%;
-    margin-bottom: 8px;
-  }
-}
-/* === اصلاح صفحة تسجيل الدخول للموبايل فقط === */
-@media (max-width: 600px) {
-  .login-box, .auth-box, .login-container, #login-box, form {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 auto !important;
-    padding: 20px 14px !important;
-    box-sizing: border-box !important;
-    overflow-x: hidden !important;
-  }
-
-  .login-box input, .auth-box input, form input {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  .login-box button, .auth-box button, form button {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  .login-box h1, .auth-box h1 {
-    font-size: 24px !important;
-    word-break: break-word;
-  }
+  .header { font-size: 11px; padding: 8px 10px; }
+  #timer { font-size: 48px; }
+  input { width: 100%; margin-bottom: 8px; }
 }
