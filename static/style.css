@@ -222,3 +222,30 @@ button:active { transform: scale(.97); }
     margin-bottom: 8px;
   }
 }
+/* === اصلاح صفحة تسجيل الدخول للموبايل فقط === */
+@media (max-width: 600px) {
+  .login-box, .auth-box, .login-container, #login-box, form {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 20px 14px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  .login-box input, .auth-box input, form input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .login-box button, .auth-box button, form button {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .login-box h1, .auth-box h1 {
+    font-size: 24px !important;
+    word-break: break-word;
+  }
+}
