@@ -3,8 +3,11 @@
 * { box-sizing: border-box; }
 
 html, body {
+  width: 100%;
   max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   position: relative;
   touch-action: pan-y;
 }
@@ -20,8 +23,8 @@ body {
     font-family: 'Cairo', sans-serif;
     display: flex;
     justify-content: center;
-    align-items: center; /* كان flex-start وده كان بيخليه يتهز */
-    min-height: 100dvh; /* كان 100vh ودي بتتغير مع شريط المتصفح */
+    align-items: center;
+    min-height: 100svh;
     margin: 0;
     padding: 20px 12px;
 }
@@ -32,15 +35,12 @@ body {
     box-shadow: 0 0 0 1px rgba(0,229,255,0.12), 0 0 80px rgba(0,229,255,0.08), 0 30px 80px #000;
     padding: 24px 18px;
     width: 100%;
-    max-width: 560px;
+    max-width: min(560px, calc(100vw - 24px));
     background: linear-gradient(180deg, #121212 0%, #080808 100%);
     border-radius: 22px;
     text-align: center;
-    /* شيلنا animation: rise من هنا خالص - هو ده اللي كان بيهز */
-    animation: none !important;
-    transform: none !important;
+    will-change: auto;
 }
-/* شيلنا @keyframes rise خالص */
 
 h1 { 
   background: linear-gradient(180deg,#fff,#00e5ff);
@@ -115,8 +115,6 @@ button:active { transform: scale(.97); }
 .fail-btn { background: #151010!important; color: #ff4d4d!important; border:1px solid #ff004033!important; box-shadow:none!important; }
 .penalty { border: 1px solid #ff0033aa!important; box-shadow: 0 0 30px rgba(255,0,64,.25)!important; background: linear-gradient(180deg,#1a0006,#0f0003)!important; border-radius: 16px!important; }
 .penalty h1 { color: #ff3b3b; text-shadow: 0 0 12px #ff0033; }
-/* شيلنا animation: shake من الـ penalty - خليته لون بس من غير هزة */
-@keyframes shake { 0%,100%{transform: translateX(0)} 20%{transform: translateX(-6px)} 40%{transform: translateX(6px)} 60%{transform: translateX(-4px)} 80%{transform: translateX(4px)} }
 
 #year-select-area {
     border: 1px dashed #1e2a2e;
@@ -188,16 +186,15 @@ button:active { transform: scale(.97); }
 ::-webkit-scrollbar-thumb:hover { background: #00e5ff44; }
 
 @media (max-width: 600px) {
+  body {
+    align-items: flex-start;
+    padding: 12px 10px;
+    padding-top: 20px;
+  }
   .system-box {
-    animation: none !important;
-    transform: none !important;
     padding: 20px 14px;
   }
-  button:hover { transform: none !important; }
-  body {
-    align-items: center;
-    padding: 12px 10px;
-  }
+  button:hover, .year-buttons button:hover { transform: none !important; }
   .header { font-size: 11px; padding: 8px 10px; }
   #timer { font-size: 48px; }
   input { width: 100%; margin-bottom: 8px; }
